@@ -34,6 +34,8 @@ a:hover{color:var(--ink)}
 .cap{grid-column:10 / span 3;padding-bottom:.4rem}
 .plate:nth-child(even) .panel{grid-column:4 / span 9;order:2}
 .plate:nth-child(even) .cap{grid-column:1 / span 3;order:1}
+.plate.tall .panel{grid-column:2 / span 6}
+.plate.tall .cap{grid-column:9 / span 4}
 .num{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:.95rem}
 .cap h2{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.1;margin:.35rem 0 .5rem}
 .place{font-size:.9rem;color:var(--ink-soft)}
@@ -111,3 +113,4 @@ dialog .vcap{position:absolute;left:0;right:0;bottom:1.2rem;text-align:center;co
 .brego-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.brego-grid img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .brego figcaption{margin-top:.5rem;font-family:var(--serif);font-style:italic;font-size:.9rem;color:var(--ink-soft)}
 @media (max-width:900px){.portrait,#about .body{grid-column:1;grid-row:auto}.portrait{margin:0 0 2rem;max-width:420px}}
+@media (max-width:900px){.plate.tall .panel,.plate.tall .cap{grid-column:1}.plate.tall .panel{max-width:560px}}
