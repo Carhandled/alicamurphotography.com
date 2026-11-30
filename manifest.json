@@ -4,8 +4,8 @@
   "description": "Landscapes and cities photographed by Ali Camur.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#D8D5CF",
-  "theme_color": "#D8D5CF",
+  "background_color": "#131B27",
+  "theme_color": "#131B27",
   "icons": [
     {
       "src": "/assets/image/logo.png",

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ali Camur Photography | Landscapes and Cities</title>
-<meta name="description" content="Landscapes and cities photographed by Ali Camur, a photographer trained in Istanbul and based in Pennsylvania.">
+<title>Ali Camur Photography | Cities, Landscapes and Sunsets</title>
+<meta name="description" content="Cities, landscapes, coast and sunsets photographed by Ali Camur, a photographer trained in Istanbul and based in Pennsylvania.">
 <link rel="canonical" href="https://www.alicamurphotography.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ali Camur Photography | Landscapes and Cities">
-<meta property="og:description" content="Landscapes and cities photographed by Ali Camur.">
+<meta property="og:description" content="Cities, landscapes, coast and sunsets photographed by Ali Camur.">
 <meta property="og:url" content="https://www.alicamurphotography.com/">
 <meta property="og:image" content="https://www.alicamurphotography.com/assets/image/storm-over-the-rockies-trail-ridge-road-metal-print.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,126 +40,79 @@
 
 <main>
 <section class="intro">
-  <div class="welcome">
-    <h1>Places I&rsquo;ve passed through.</h1>
-    <p>Welcome. I&rsquo;m Ali, and these are some of them, taken with my camera along the way. Have a look around, and if one stays with you, <a href="#contact">I&rsquo;d love to hear about it</a>.</p>
-    <ul class="groups" aria-label="Places">
-      <li><a href="#philadelphia">Philadelphia</a></li>
-      <li><a href="#new-york">New York</a></li>
-      <li><a href="#colorado">Colorado</a></li>
-      <li><a href="#coast-and-south">Coast and South</a></li>
-    </ul>
-  </div>
-  <figure class="feature">
-    <button class="panel" type="button" data-title="Logan Square" aria-label="View Logan Square full screen">
-      <picture><source srcset="/assets/image/logan-square-sunset-philadelphia.webp" type="image/webp"><img src="/assets/image/logan-square-sunset-philadelphia.jpg" width="1600" height="2000" fetchpriority="high" alt="A Philadelphia street at sunset seen from Logan Square, with autumn trees, evening traffic, people crossing and a construction crane against an orange sky"></picture>
-    </button>
-    <figcaption>Logan Square, Philadelphia</figcaption>
-  </figure>
+  <h1>Things that made me stop.</h1>
+  <p>Welcome. I&rsquo;m Ali, and these are photographs I&rsquo;ve taken along the way. Swipe through, tap one to see it big, and if one stays with you, <a href="#contact">I&rsquo;d love to hear about it</a>.</p>
 </section>
 
-<div id="prints">
-<section class="group" id="philadelphia" aria-labelledby="philadelphia-h">
-  <h2 class="group-title" id="philadelphia-h">Philadelphia</h2>
-  <ol class="plates">
-    <li class="plate tall">
-      <button class="panel" type="button" data-title="The Parkway" aria-label="View The Parkway full screen">
-        <picture><source srcset="/assets/image/the-parkway-swann-fountain-city-hall-philadelphia.webp" type="image/webp"><img loading="lazy" src="/assets/image/the-parkway-swann-fountain-city-hall-philadelphia.jpg" width="1600" height="2000" alt="Swann Memorial Fountain with Philadelphia City Hall at dusk, framed by tall grass and buildings along the Benjamin Franklin Parkway"></picture>
-      </button>
-      <div class="cap">
-        <h3>The Parkway</h3>
-        <div class="place">Philadelphia, Pennsylvania</div>
-        <p class="note">Swann Memorial Fountain in Logan Square at dusk, with City Hall at the far end of the Benjamin Franklin Parkway.</p>
-      </div>
-    </li>
-    <li class="plate tall">
-      <button class="panel" type="button" data-title="Logan Square" aria-label="View Logan Square full screen">
-        <picture><source srcset="/assets/image/logan-square-sunset-philadelphia.webp" type="image/webp"><img loading="lazy" src="/assets/image/logan-square-sunset-philadelphia.jpg" width="1600" height="2000" alt="A Philadelphia street at sunset seen from Logan Square, with autumn trees, evening traffic, people crossing and a construction crane against an orange sky"></picture>
-      </button>
-      <div class="cap">
-        <h3>Logan Square</h3>
-        <div class="place">Philadelphia, Pennsylvania</div>
-        <p class="note">Sunset down a city street from the corner of Logan Square, with fall trees, evening traffic and a crane against the sky.</p>
-      </div>
-    </li>
-  </ol>
+<section class="gallery" id="prints" aria-label="Photographs">
+  <div class="bar">
+  <div class="tabs" role="tablist" aria-label="Collections">
+      <button role="tab" aria-selected="true" data-filter="all">All</button>
+      <button role="tab" aria-selected="false" data-filter="cities">Cities</button>
+      <button role="tab" aria-selected="false" data-filter="landscapes">Landscapes</button>
+      <button role="tab" aria-selected="false" data-filter="coastal">Coastal</button>
+      <button role="tab" aria-selected="false" data-filter="sunsets">Sunsets</button>
+      <button role="tab" aria-selected="false" data-filter="black-and-white">Black and White</button>
+      <button role="tab" aria-selected="false" data-filter="animals">Animals</button>
+      <button role="tab" aria-selected="false" data-filter="artistic">Artistic</button>
+    </div>
+    <div class="count" aria-live="polite"><span id="cur">1</span> of <span id="tot">8</span></div>
+  </div>
+  <div class="stage">
+    <button class="arrow prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <div class="strip" id="strip" tabindex="0" aria-label="Photo strip, use left and right arrow keys">
+      <figure class="slide" data-group="cities sunsets">
+        <button class="panel" type="button" data-title="Logan Square" data-place="Philadelphia, Pennsylvania" data-note="Sunset down a city street from the corner of Logan Square, with fall trees, evening traffic and a crane against the sky." aria-label="Open Logan Square full screen">
+          <picture><source srcset="/assets/image/logan-square-sunset-philadelphia.webp" type="image/webp"><img src="/assets/image/logan-square-sunset-philadelphia.jpg" width="1600" height="2000" alt="A Philadelphia street at sunset seen from Logan Square, with autumn trees, evening traffic, people crossing and a construction crane against an orange sky"></picture>
+        </button>
+        <figcaption><span class="t">Logan Square</span><span class="p">Philadelphia, Pennsylvania</span></figcaption>
+      </figure>
+      <figure class="slide" data-group="cities sunsets">
+        <button class="panel" type="button" data-title="The Parkway" data-place="Philadelphia, Pennsylvania" data-note="Swann Memorial Fountain in Logan Square at dusk, with City Hall at the far end of the Benjamin Franklin Parkway." aria-label="Open The Parkway full screen">
+          <picture><source srcset="/assets/image/the-parkway-swann-fountain-city-hall-philadelphia.webp" type="image/webp"><img src="/assets/image/the-parkway-swann-fountain-city-hall-philadelphia.jpg" width="1600" height="2000" alt="Swann Memorial Fountain with Philadelphia City Hall at dusk, framed by tall grass and buildings along the Benjamin Franklin Parkway"></picture>
+        </button>
+        <figcaption><span class="t">The Parkway</span><span class="p">Philadelphia, Pennsylvania</span></figcaption>
+      </figure>
+      <figure class="slide" data-group="landscapes">
+        <button class="panel" type="button" data-title="Storm Over the Rockies" data-place="Trail Ridge Road, Colorado" data-note="Storm clouds over the peaks along Trail Ridge Road, which crosses Rocky Mountain National Park above 12,000 feet." aria-label="Open Storm Over the Rockies full screen">
+          <picture><source srcset="/assets/image/storm-over-the-rockies-trail-ridge-road-metal-print.webp" type="image/webp"><img src="/assets/image/storm-over-the-rockies-trail-ridge-road-metal-print.jpg" width="2000" height="1125" loading="lazy" alt="Storm clouds breaking with light over alpine ridges along Trail Ridge Road"></picture>
+        </button>
+        <figcaption><span class="t">Storm Over the Rockies</span><span class="p">Trail Ridge Road, Colorado</span></figcaption>
+      </figure>
+      <figure class="slide" data-group="cities sunsets">
+        <button class="panel" type="button" data-title="Ember Hour" data-place="East River, Manhattan" data-note="Midtown Manhattan at sunset, seen across the East River under storm clouds." aria-label="Open Ember Hour full screen">
+          <picture><source srcset="/assets/image/ember-hour-manhattan-skyline-metal-print.webp" type="image/webp"><img src="/assets/image/ember-hour-manhattan-skyline-metal-print.jpg" width="2000" height="1125" loading="lazy" alt="The Midtown Manhattan skyline in silhouette against an orange sunset over the East River"></picture>
+        </button>
+        <figcaption><span class="t">Ember Hour</span><span class="p">East River, Manhattan</span></figcaption>
+      </figure>
+      <figure class="slide" data-group="cities">
+        <button class="panel" type="button" data-title="The Vanishing City" data-place="Brooklyn Bridge Park, New York" data-note="Lower Manhattan in fog behind the Brooklyn Bridge, with Jane&#x27;s Carousel at the water&#x27;s edge." aria-label="Open The Vanishing City full screen">
+          <picture><source srcset="/assets/image/vanishing-city-brooklyn-bridge-metal-print.webp" type="image/webp"><img src="/assets/image/vanishing-city-brooklyn-bridge-metal-print.jpg" width="2000" height="1125" loading="lazy" alt="The Brooklyn Bridge and Jane's Carousel with Lower Manhattan fading into fog"></picture>
+        </button>
+        <figcaption><span class="t">The Vanishing City</span><span class="p">Brooklyn Bridge Park, New York</span></figcaption>
+      </figure>
+      <figure class="slide" data-group="landscapes">
+        <button class="panel" type="button" data-title="Bear Lake" data-place="Rocky Mountain National Park, Colorado" data-note="A subalpine lake ringed by pine, holding the whole sky in still water below the Continental Divide." aria-label="Open Bear Lake full screen">
+          <picture><source srcset="/assets/image/bear-lake-rocky-mountain-metal-print.webp" type="image/webp"><img src="/assets/image/bear-lake-rocky-mountain-metal-print.jpg" width="2000" height="1125" loading="lazy" alt="Clouds and pines reflected in the still water of Bear Lake"></picture>
+        </button>
+        <figcaption><span class="t">Bear Lake</span><span class="p">Rocky Mountain National Park, Colorado</span></figcaption>
+      </figure>
+      <figure class="slide" data-group="landscapes black-and-white">
+        <button class="panel" type="button" data-title="Avenue of Oaks" data-place="Wormsloe, Savannah, Georgia" data-note="A mile and a half of live oaks and Spanish moss at Wormsloe Historic Site." aria-label="Open Avenue of Oaks full screen">
+          <picture><source srcset="/assets/image/avenue-of-oaks-savannah-metal-print.webp" type="image/webp"><img src="/assets/image/avenue-of-oaks-savannah-metal-print.jpg" width="2000" height="1125" loading="lazy" alt="Black and white photograph of live oaks arching over a long dirt drive at Wormsloe"></picture>
+        </button>
+        <figcaption><span class="t">Avenue of Oaks</span><span class="p">Wormsloe, Savannah, Georgia</span></figcaption>
+      </figure>
+      <figure class="slide" data-group="landscapes coastal">
+        <button class="panel" type="button" data-title="First Light" data-place="Assateague Island National Seashore" data-note="Sunrise on a wild barrier island, where the beaches are left as they are and the horses run free." aria-label="Open First Light full screen">
+          <picture><source srcset="/assets/image/first-light-assateague-island-metal-print.webp" type="image/webp"><img src="/assets/image/first-light-assateague-island-metal-print.jpg" width="2000" height="1125" loading="lazy" alt="The sun rising over the Atlantic from the beach at Assateague Island"></picture>
+        </button>
+        <figcaption><span class="t">First Light</span><span class="p">Assateague Island National Seashore</span></figcaption>
+      </figure>
+    </div>
+    <button class="arrow next" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
 </section>
-<section class="group" id="new-york" aria-labelledby="new-york-h">
-  <h2 class="group-title" id="new-york-h">New York</h2>
-  <ol class="plates">
-    <li class="plate">
-      <button class="panel" type="button" data-title="Ember Hour" aria-label="View Ember Hour full screen">
-        <picture><source srcset="/assets/image/ember-hour-manhattan-skyline-metal-print.webp" type="image/webp"><img loading="lazy" src="/assets/image/ember-hour-manhattan-skyline-metal-print.jpg" width="2000" height="1125" alt="The Midtown Manhattan skyline in silhouette against an orange sunset over the East River"></picture>
-      </button>
-      <div class="cap">
-        <h3>Ember Hour</h3>
-        <div class="place">East River, Manhattan</div>
-        <p class="note">Midtown Manhattan at sunset, seen across the East River under storm clouds.</p>
-      </div>
-    </li>
-    <li class="plate">
-      <button class="panel" type="button" data-title="The Vanishing City" aria-label="View The Vanishing City full screen">
-        <picture><source srcset="/assets/image/vanishing-city-brooklyn-bridge-metal-print.webp" type="image/webp"><img loading="lazy" src="/assets/image/vanishing-city-brooklyn-bridge-metal-print.jpg" width="2000" height="1125" alt="The Brooklyn Bridge and Jane's Carousel with Lower Manhattan fading into fog"></picture>
-      </button>
-      <div class="cap">
-        <h3>The Vanishing City</h3>
-        <div class="place">Brooklyn Bridge Park, New York</div>
-        <p class="note">Lower Manhattan in fog behind the Brooklyn Bridge, with Jane's Carousel at the water's edge.</p>
-      </div>
-    </li>
-  </ol>
-</section>
-<section class="group" id="colorado" aria-labelledby="colorado-h">
-  <h2 class="group-title" id="colorado-h">Colorado</h2>
-  <ol class="plates">
-    <li class="plate">
-      <button class="panel" type="button" data-title="Storm Over the Rockies" aria-label="View Storm Over the Rockies full screen">
-        <picture><source srcset="/assets/image/storm-over-the-rockies-trail-ridge-road-metal-print.webp" type="image/webp"><img loading="lazy" src="/assets/image/storm-over-the-rockies-trail-ridge-road-metal-print.jpg" width="2000" height="1125" alt="Storm clouds breaking with light over alpine ridges along Trail Ridge Road"></picture>
-      </button>
-      <div class="cap">
-        <h3>Storm Over the Rockies</h3>
-        <div class="place">Trail Ridge Road, Colorado</div>
-        <p class="note">Storm clouds over the peaks along Trail Ridge Road, which crosses Rocky Mountain National Park above 12,000 feet.</p>
-      </div>
-    </li>
-    <li class="plate">
-      <button class="panel" type="button" data-title="Bear Lake" aria-label="View Bear Lake full screen">
-        <picture><source srcset="/assets/image/bear-lake-rocky-mountain-metal-print.webp" type="image/webp"><img loading="lazy" src="/assets/image/bear-lake-rocky-mountain-metal-print.jpg" width="2000" height="1125" alt="Clouds and pines reflected in the still water of Bear Lake"></picture>
-      </button>
-      <div class="cap">
-        <h3>Bear Lake</h3>
-        <div class="place">Rocky Mountain National Park, Colorado</div>
-        <p class="note">A subalpine lake ringed by pine, holding the whole sky in still water below the Continental Divide.</p>
-      </div>
-    </li>
-  </ol>
-</section>
-<section class="group" id="coast-and-south" aria-labelledby="coast-and-south-h">
-  <h2 class="group-title" id="coast-and-south-h">Coast and South</h2>
-  <ol class="plates">
-    <li class="plate">
-      <button class="panel" type="button" data-title="First Light" aria-label="View First Light full screen">
-        <picture><source srcset="/assets/image/first-light-assateague-island-metal-print.webp" type="image/webp"><img loading="lazy" src="/assets/image/first-light-assateague-island-metal-print.jpg" width="2000" height="1125" alt="The sun rising over the Atlantic from the beach at Assateague Island"></picture>
-      </button>
-      <div class="cap">
-        <h3>First Light</h3>
-        <div class="place">Assateague Island National Seashore</div>
-        <p class="note">Sunrise on a wild barrier island, where the beaches are left as they are and the horses run free.</p>
-      </div>
-    </li>
-    <li class="plate">
-      <button class="panel" type="button" data-title="Avenue of Oaks" aria-label="View Avenue of Oaks full screen">
-        <picture><source srcset="/assets/image/avenue-of-oaks-savannah-metal-print.webp" type="image/webp"><img loading="lazy" src="/assets/image/avenue-of-oaks-savannah-metal-print.jpg" width="2000" height="1125" alt="Black and white photograph of live oaks arching over a long dirt drive at Wormsloe"></picture>
-      </button>
-      <div class="cap">
-        <h3>Avenue of Oaks</h3>
-        <div class="place">Wormsloe, Savannah, Georgia</div>
-        <p class="note">A mile and a half of live oaks and Spanish moss at Wormsloe Historic Site.</p>
-      </div>
-    </li>
-  </ol>
-</section>
-</div>
 
 <div class="band" id="about">
   <section class="section" aria-labelledby="about-h">
@@ -203,8 +156,10 @@
   <span>Ali Camur Photography</span>
 </footer>
 
-<dialog id="viewer" aria-label="Print viewer">
+<dialog id="viewer" aria-label="Photo viewer">
   <button class="close" type="button">Close</button>
+  <button class="varrow vprev" type="button" aria-label="Previous photo">&#8249;</button>
+  <button class="varrow vnext" type="button" aria-label="Next photo">&#8250;</button>
   <img id="vimg" alt="">
   <div class="vcap" id="vcap"></div>
 </dialog>
@@ -212,19 +167,40 @@
 <script>
 (function(){
   var dlg=document.getElementById('viewer'),vimg=document.getElementById('vimg'),vcap=document.getElementById('vcap');
-  document.querySelectorAll('.panel').forEach(function(b){
-    b.addEventListener('click',function(){
-      var img=b.querySelector('img');vimg.src=img.currentSrc||img.src;vimg.alt=img.alt;vcap.textContent=b.dataset.title;
-      if(dlg.showModal){dlg.showModal();}
-      if(window.gtag)gtag('event','view_print',{print:b.dataset.title});
-    });
-  });
-  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('close'))dlg.close();});
+  var strip=document.getElementById('strip'),slides=[].slice.call(strip.querySelectorAll('.slide')),cur=document.getElementById('cur'),tot=document.getElementById('tot'),vi=0;
+  function vis(){return slides.filter(function(x){return !x.hidden;});}
+  function nearest(){var v=vis();var c=strip.scrollLeft+strip.clientWidth/2,best=0,bd=1e9;v.forEach(function(x,i){var m=x.offsetLeft+x.offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i;}});return best;}
+  var pos=0,st=null,auto=0;function upd(){var v=vis();tot.textContent=v.length;cur.textContent=pos+1;}
+  function go(i){var v=vis();i=Math.max(0,Math.min(v.length-1,i));pos=i;auto=Date.now();upd();var x=v[i];strip.scrollTo({left:x.offsetLeft-(strip.clientWidth-x.offsetWidth)/2,behavior:'smooth'});}
+  strip.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){if(Date.now()-auto>800){var v=vis();pos=strip.scrollLeft<8?0:(strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-8?v.length-1:nearest());upd();}},140);},{passive:true});
+  document.querySelector('.arrow.prev').addEventListener('click',function(){go(pos-1);});
+  document.querySelector('.arrow.next').addEventListener('click',function(){go(pos+1);});
+  strip.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(pos+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(pos-1);}});
+  document.querySelectorAll('.tabs button').forEach(function(t){t.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(o){o.setAttribute('aria-selected',o===t?'true':'false');});
+    var g=t.dataset.filter;slides.forEach(function(x){x.hidden=!(g==='all'||x.dataset.group.split(' ').indexOf(g)>-1);});
+    strip.scrollLeft=0;pos=0;upd();if(window.gtag)gtag('event','filter_place',{place:g});
+  });});
+  function show(i){var v=vis();vi=(i+v.length)%v.length;var b=v[vi].querySelector('.panel'),img=b.querySelector('img');
+    vimg.src=img.currentSrc||img.src;vimg.alt=img.alt;vcap.innerHTML='';
+    var t=document.createElement('strong');t.textContent=b.dataset.title;vcap.appendChild(t);
+    var pl=document.createElement('span');pl.className='vp';pl.textContent=b.dataset.place;vcap.appendChild(pl);
+    var n=document.createElement('span');n.className='vn';n.textContent=b.dataset.note;vcap.appendChild(n);
+    if(window.gtag)gtag('event','view_print',{print:b.dataset.title});}
+  slides.forEach(function(x){x.querySelector('.panel').addEventListener('click',function(){show(vis().indexOf(x));if(dlg.showModal&&!dlg.open)dlg.showModal();});});
+  dlg.querySelector('.vprev').addEventListener('click',function(e){e.stopPropagation();show(vi-1);});
+  dlg.querySelector('.vnext').addEventListener('click',function(e){e.stopPropagation();show(vi+1);});
+  dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(vi+1);if(e.key==='ArrowLeft')show(vi-1);});
+  var sx=null;dlg.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  dlg.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45){show(vi+(dx<0?1:-1));}sx=null;},{passive:true});
+  dlg.addEventListener('close',function(){go(vi);});
+  document.querySelectorAll('.tabs button').forEach(function(t){var g=t.dataset.filter;if(g!=='all'&&!slides.some(function(x){return x.dataset.group.split(' ').indexOf(g)>-1;}))t.hidden=true;});
+  upd();
   var f=document.getElementById('inq'),st=document.getElementById('status');
   f.addEventListener('submit',function(e){
     e.preventDefault();st.textContent='Sending...';
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){
-      if(r.ok){f.reset();st.textContent='Thanks. Your inquiry is in, and I’ll reply within 24 hours.';if(window.gtag)gtag('event','generate_lead',{form:'contact'});}
+      if(r.ok){f.reset();st.textContent='Thanks, I got your message.';if(window.gtag)gtag('event','generate_lead',{form:'contact'});}
       else{st.textContent='That didn’t send. Please try again in a minute.';}
     }).catch(function(){st.textContent='That didn’t send. Check your connection and try again.';});
   });
