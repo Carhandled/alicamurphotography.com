@@ -38,8 +38,8 @@ a:hover{color:var(--ink)}
 .plate.tall .cap{grid-column:9 / span 4}
 .plate.tall:nth-child(even) .panel{grid-column:6 / span 6}
 .plate.tall:nth-child(even) .cap{grid-column:1 / span 4}
-.num{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:.95rem}
-.cap h2{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.1;margin:.35rem 0 .5rem}
+
+.cap h2{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.1;margin:0 0 .5rem}
 .place{font-size:.9rem;color:var(--ink-soft)}
 .cap p.note{font-family:var(--serif);font-size:.98rem;line-height:1.7;margin-top:1rem;color:var(--ink)}
 .ask{display:inline-block;margin-top:1.3rem;font-size:.92rem;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
