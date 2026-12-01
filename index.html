@@ -170,7 +170,7 @@
   var strip=document.getElementById('strip'),slides=[].slice.call(strip.querySelectorAll('.slide')),cur=document.getElementById('cur'),tot=document.getElementById('tot'),vi=0;
   function vis(){return slides.filter(function(x){return !x.hidden;});}
   function nearest(){var v=vis();var c=strip.scrollLeft+strip.clientWidth/2,best=0,bd=1e9;v.forEach(function(x,i){var m=x.offsetLeft+x.offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i;}});return best;}
-  var pos=0,st=null,auto=0;function upd(){var v=vis();tot.textContent=v.length;cur.textContent=pos+1;}
+  var pos=0,st=null,auto=0;function upd(){var v=vis();tot.textContent=v.length;cur.textContent=pos+1;slides.forEach(function(x){x.classList.remove('on');});if(v[pos])v[pos].classList.add('on');}
   function go(i){var v=vis();i=Math.max(0,Math.min(v.length-1,i));pos=i;auto=Date.now();upd();var x=v[i];strip.scrollTo({left:x.offsetLeft-(strip.clientWidth-x.offsetWidth)/2,behavior:'smooth'});}
   strip.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){if(Date.now()-auto>800){var v=vis();pos=strip.scrollLeft<8?0:(strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-8?v.length-1:nearest());upd();}},140);},{passive:true});
   document.querySelector('.arrow.prev').addEventListener('click',function(){go(pos-1);});
