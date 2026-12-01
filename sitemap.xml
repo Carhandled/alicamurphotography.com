@@ -36,5 +36,13 @@
       <image:loc>https://www.alicamurphotography.com/assets/image/logan-square-sunset-philadelphia.jpg</image:loc>
       <image:title>Logan Square, Philadelphia, at sunset</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://www.alicamurphotography.com/assets/image/brego-golden-hour.jpg</image:loc>
+      <image:title>Brego, German Shepherd, in golden hour light</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.alicamurphotography.com/assets/image/brego-black-and-white.jpg</image:loc>
+      <image:title>Brego, German Shepherd, in black and white</image:title>
+    </image:image>
   </url>
 </urlset>

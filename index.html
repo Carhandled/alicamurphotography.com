@@ -56,7 +56,7 @@
       <button role="tab" aria-selected="false" data-filter="animals">Animals</button>
       <button role="tab" aria-selected="false" data-filter="artistic">Artistic</button>
     </div>
-    <div class="count" aria-live="polite"><span id="cur">1</span> of <span id="tot">8</span></div>
+    <div class="count" aria-live="polite"><span id="cur">1</span> of <span id="tot">10</span></div>
   </div>
   <div class="stage">
     <button class="arrow prev" type="button" aria-label="Previous photo">&#8249;</button>
@@ -109,6 +109,18 @@
         </button>
         <figcaption><span class="t">First Light</span><span class="p">Assateague Island National Seashore</span></figcaption>
       </figure>
+      <figure class="slide" data-group="animals">
+        <button class="panel" type="button" data-title="Brego" data-place="" data-note="Brego, my German Shepherd, in golden hour light." aria-label="Open Brego full screen">
+          <picture><source srcset="/assets/image/brego-golden-hour.webp" type="image/webp"><img src="/assets/image/brego-golden-hour.jpg" width="2000" height="1331" loading="lazy" alt="Brego, a German Shepherd, looking up in warm golden hour light"></picture>
+        </button>
+        <figcaption><span class="t">Brego</span><span class="p"></span></figcaption>
+      </figure>
+      <figure class="slide" data-group="animals black-and-white">
+        <button class="panel" type="button" data-title="Brego in black and white" data-place="" data-note="Brego, my German Shepherd, up close in black and white." aria-label="Open Brego in black and white full screen">
+          <picture><source srcset="/assets/image/brego-black-and-white.webp" type="image/webp"><img src="/assets/image/brego-black-and-white.jpg" width="2000" height="1331" loading="lazy" alt="Close black and white portrait of Brego, a German Shepherd, with his mouth open"></picture>
+        </button>
+        <figcaption><span class="t">Brego in black and white</span><span class="p"></span></figcaption>
+      </figure>
     </div>
     <button class="arrow next" type="button" aria-label="Next photo">&#8250;</button>
   </div>
@@ -134,7 +146,7 @@
       </div>
         <figcaption>Brego, from 14 weeks to now</figcaption>
       </figure>
-      <p>These days I carry one camera with a 50mm lens wherever I go, and I photograph the places we pass through when something makes me stop. The eight photographs here are the frames I'd hang on my own wall.</p>
+      <p>These days I carry one camera with a 50mm lens wherever I go, and I photograph the places we pass through when something makes me stop. The photographs here are the frames I'd hang on my own wall.</p>
     </div>
   </section>
 </div>
@@ -184,7 +196,7 @@
   function show(i){var v=vis();vi=(i+v.length)%v.length;var b=v[vi].querySelector('.panel'),img=b.querySelector('img');
     vimg.src=img.currentSrc||img.src;vimg.alt=img.alt;vcap.innerHTML='';
     var t=document.createElement('strong');t.textContent=b.dataset.title;vcap.appendChild(t);
-    var pl=document.createElement('span');pl.className='vp';pl.textContent=b.dataset.place;vcap.appendChild(pl);
+    if(b.dataset.place){var pl=document.createElement('span');pl.className='vp';pl.textContent=b.dataset.place;vcap.appendChild(pl);}
     var n=document.createElement('span');n.className='vn';n.textContent=b.dataset.note;vcap.appendChild(n);
     if(window.gtag)gtag('event','view_print',{print:b.dataset.title});}
   slides.forEach(function(x){x.querySelector('.panel').addEventListener('click',function(){show(vis().indexOf(x));if(dlg.showModal&&!dlg.open)dlg.showModal();});});

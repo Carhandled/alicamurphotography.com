@@ -193,3 +193,4 @@ dialog .vcap{position:absolute;left:0;right:0;bottom:1.2rem;text-align:center;co
 .arrow{top:calc(var(--stageH)/2 - 1rem)}
 @media (max-width:900px){:root{--slideW:88vw;--stageH:min(52vh,460px)}.slide{padding:0 .4rem}}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.slide .p:empty{display:none}
