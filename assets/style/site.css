@@ -179,3 +179,17 @@ dialog .vcap{position:absolute;left:0;right:0;bottom:1.2rem;text-align:center;co
 @media (prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
 .group-title,.intro h1{color:var(--ink)}
 ::selection{background:var(--link);color:var(--accent-ink)}
+
+/* one photo at a time, fixed stage so tall and wide sit the same */
+:root{--stageH:max(340px,min(calc(100vh - 380px),700px));--slideW:min(1120px,80vw)}
+.strip{gap:0;padding:.5rem calc((100vw - var(--slideW))/2) 1.5rem;scroll-padding:0 calc((100vw - var(--slideW))/2);align-items:stretch}
+.slide{flex:0 0 var(--slideW);align-items:center;opacity:.28;transition:opacity .45s ease;padding:0 clamp(.75rem,1.5vw,1.5rem)}
+.slide.on{opacity:1}
+.slide .panel{display:flex;align-items:center;justify-content:center;height:var(--stageH);width:100%;background:none;border:0;padding:0}
+.slide img{max-height:var(--stageH);max-width:100%;width:auto;height:auto}
+.slide figcaption{width:auto;min-width:0;display:block;text-align:center;margin-top:1rem}
+.slide .t{display:block}
+.slide .p{display:block;text-align:center;margin-top:.2rem}
+.arrow{top:calc(var(--stageH)/2 - 1rem)}
+@media (max-width:900px){:root{--slideW:88vw;--stageH:min(52vh,460px)}.slide{padding:0 .4rem}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
