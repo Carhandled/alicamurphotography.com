@@ -193,6 +193,8 @@
   dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(vi+1);if(e.key==='ArrowLeft')show(vi-1);});
   var sx=null;dlg.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
   dlg.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45){show(vi+(dx<0?1:-1));}sx=null;},{passive:true});
+  dlg.querySelector('.close').addEventListener('click',function(e){e.stopPropagation();dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===vimg)dlg.close();});
   dlg.addEventListener('close',function(){go(vi);});
   document.querySelectorAll('.tabs button').forEach(function(t){var g=t.dataset.filter;if(g!=='all'&&!slides.some(function(x){return x.dataset.group.split(' ').indexOf(g)>-1;}))t.hidden=true;});
   upd();
