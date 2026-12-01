@@ -157,6 +157,10 @@
     </div>
     <button class="arrow next" type="button" aria-label="Next photo">&#8250;</button>
   </div>
+  <div class="cindex" id="cindex" hidden>
+    <ul class="clist" id="clist" aria-label="Collections"></ul>
+    <div class="cprev" aria-hidden="true"><img id="cprev" alt=""></div>
+  </div>
 </section>
 
 <div class="band" id="about">
@@ -209,7 +213,7 @@
 <script>
 (function(){
   var dlg=document.getElementById('viewer'),vimg=document.getElementById('vimg'),vcap=document.getElementById('vcap');
-  var strip=document.getElementById('strip'),slides=[].slice.call(strip.querySelectorAll('.slide')),cur=document.getElementById('cur'),tot=document.getElementById('tot'),vi=0;
+  var stage=document.querySelector('.stage'),cnt=document.querySelector('.count'),cidx=document.getElementById('cindex'),strip=document.getElementById('strip'),slides=[].slice.call(strip.querySelectorAll('.slide')),cur=document.getElementById('cur'),tot=document.getElementById('tot'),vi=0;
   function vis(){return slides.filter(function(x){return !x.hidden;});}
   function pv(){return vis().filter(function(x){return !x.classList.contains('more');});}
   function nearest(){var v=vis();var c=strip.scrollLeft+strip.clientWidth/2,best=0,bd=1e9;v.forEach(function(x,i){var m=x.offsetLeft+x.offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i;}});return best;}
@@ -221,7 +225,7 @@
   strip.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(pos+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(pos-1);}});
   document.querySelectorAll('.tabs button').forEach(function(t){t.addEventListener('click',function(){
     document.querySelectorAll('.tabs button').forEach(function(o){o.setAttribute('aria-selected',o===t?'true':'false');});
-    var g=t.dataset.filter;slides.forEach(function(x){x.hidden=x.classList.contains('more')?g!=='featured':!(g==='all'||x.dataset.group.split(' ').indexOf(g)>-1);});
+    cidx.hidden=true;stage.hidden=false;cnt.hidden=false;var g=t.dataset.filter;slides.forEach(function(x){x.hidden=x.classList.contains('more')?false:!(g==='all'||x.dataset.group.split(' ').indexOf(g)>-1);});
     strip.scrollLeft=0;pos=0;upd();if(window.gtag)gtag('event','filter_place',{place:g});
   });});
   function show(i){var v=pv();vi=(i+v.length)%v.length;var b=v[vi].querySelector('.panel'),img=b.querySelector('img');
@@ -240,7 +244,23 @@
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===vimg)dlg.close();});
   dlg.addEventListener('close',function(){go(vi);});
   document.querySelectorAll('.tabs button').forEach(function(t){var g=t.dataset.filter;if(g!=='all'&&!slides.some(function(x){return x.dataset.group.split(' ').indexOf(g)>-1;}))t.hidden=true;});
-  document.querySelector('.see-all').addEventListener('click',function(){var c=document.querySelector('.tabs button:not([hidden]):not([data-filter=featured])');c.click();c.focus();var tb=document.querySelector('.tabs');tb.scrollTo?tb.scrollTo({left:c.offsetLeft-tb.offsetLeft-12,behavior:'smooth'}):0;});
+  var covers={'cities':'City Hall, Late Fall','landscapes':'Storm Over the Rockies','coastal':'Virginia Beach Pier','sunsets':'Logan Square','black-and-white':'Avenue of Oaks','animals':'Brego','artistic':'Masts at Sunset'};
+  var clist=document.getElementById('clist'),cprev=document.getElementById('cprev');
+  function inG(x,g){return !x.classList.contains('more')&&x.dataset.group.split(' ').indexOf(g)>-1;}
+  function coverOf(g){var m=slides.filter(function(x){return inG(x,g);}),c=m.filter(function(x){return x.querySelector('.panel').dataset.title===covers[g];})[0]||m[0];return c.querySelector('img');}
+  function preview(g,row){var im=coverOf(g);cprev.src=im.getAttribute('src');cprev.alt=im.alt;[].forEach.call(clist.querySelectorAll('.crow'),function(r){r.classList.toggle('on',r===row);});}
+  document.querySelectorAll('.tabs button').forEach(function(t){var g=t.dataset.filter;if(g==='featured'||t.hidden)return;
+    var n=slides.filter(function(x){return inG(x,g);}).length,im=coverOf(g),li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.className='crow';b.dataset.g=g;
+    var th=document.createElement('img');th.className='cthumb';th.src=im.getAttribute('src');th.alt='';th.loading='lazy';
+    var nm=document.createElement('span');nm.className='cn';nm.textContent=t.textContent;
+    var ct=document.createElement('span');ct.className='cc';ct.textContent=n+(n===1?' photograph':' photographs');
+    b.appendChild(th);b.appendChild(nm);b.appendChild(ct);li.appendChild(b);clist.appendChild(li);
+    b.addEventListener('mouseenter',function(){preview(g,b);});b.addEventListener('focus',function(){preview(g,b);});
+    b.addEventListener('click',function(){t.click();document.getElementById('prints').scrollIntoView({behavior:'smooth',block:'start'});});
+  });
+  function openIndex(){stage.hidden=true;cnt.hidden=true;cidx.hidden=false;document.querySelectorAll('.tabs button').forEach(function(o){o.setAttribute('aria-selected','false');});var f=clist.querySelector('.crow');preview(f.dataset.g,f);if(window.gtag)gtag('event','open_collections');}
+  document.querySelectorAll('.see-all').forEach(function(b){b.addEventListener('click',openIndex);});
   document.querySelector('.tabs button[data-filter=featured]').click();
   upd();
   var f=document.getElementById('inq'),st=document.getElementById('status');
