@@ -80,7 +80,7 @@ footer a{color:var(--ink-soft)}
 dialog{border:0;padding:0;background:#121214;max-width:none;max-height:none;width:100vw;height:100vh}
 dialog::backdrop{background:rgba(18,18,20,.97)}
 dialog img{width:auto;height:auto;max-width:94vw;max-height:calc(100vh - 13rem);margin:auto;position:absolute;inset:3.5rem 0 9.5rem 0}
-dialog .close{position:absolute;top:1rem;right:1.2rem;font:inherit;font-size:.95rem;color:#e8e5e0;background:none;border:1px solid rgba(232,229,224,.4);padding:.45rem .8rem;cursor:pointer}
+dialog .close{position:absolute;z-index:5;top:1rem;right:1.2rem;font:inherit;font-size:.95rem;color:#e8e5e0;background:none;border:1px solid rgba(232,229,224,.4);padding:.45rem .8rem;cursor:pointer}
 dialog .vcap{position:absolute;left:0;right:0;bottom:1.2rem;text-align:center;color:#d8d5cf;font-family:var(--serif);font-style:italic;font-size:.95rem}
 
 @media (max-width:900px){
