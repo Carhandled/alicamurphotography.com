@@ -55,7 +55,6 @@
       <button role="tab" aria-selected="false" data-filter="black-and-white">Black and White</button>
       <button role="tab" aria-selected="false" data-filter="animals">Animals</button>
       <button role="tab" aria-selected="false" data-filter="artistic">Artistic</button>
-      <button role="tab" aria-selected="false" data-filter="all">All</button>
     </div>
     <div class="count" aria-live="polite"><span id="cur">1</span> of <span id="tot">5</span></div>
   </div>
@@ -153,7 +152,7 @@
         <figcaption><span class="t">Brego in black and white</span><span class="p"></span></figcaption>
       </figure>
       <figure class="slide more" data-group="featured">
-        <button class="see-all" type="button">See all photographs</button>
+        <button class="see-all" type="button">Browse the collections</button>
       </figure>
     </div>
     <button class="arrow next" type="button" aria-label="Next photo">&#8250;</button>
@@ -241,7 +240,7 @@
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===vimg)dlg.close();});
   dlg.addEventListener('close',function(){go(vi);});
   document.querySelectorAll('.tabs button').forEach(function(t){var g=t.dataset.filter;if(g!=='all'&&!slides.some(function(x){return x.dataset.group.split(' ').indexOf(g)>-1;}))t.hidden=true;});
-  document.querySelector('.see-all').addEventListener('click',function(){document.querySelector('.tabs button[data-filter=all]').click();});
+  document.querySelector('.see-all').addEventListener('click',function(){var c=document.querySelector('.tabs button:not([hidden]):not([data-filter=featured])');c.click();c.focus();var tb=document.querySelector('.tabs');tb.scrollTo?tb.scrollTo({left:c.offsetLeft-tb.offsetLeft-12,behavior:'smooth'}):0;});
   document.querySelector('.tabs button[data-filter=featured]').click();
   upd();
   var f=document.getElementById('inq'),st=document.getElementById('status');
