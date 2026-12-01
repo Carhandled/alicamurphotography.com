@@ -194,3 +194,6 @@ dialog .vcap{position:absolute;left:0;right:0;bottom:1.2rem;text-align:center;co
 @media (max-width:900px){:root{--slideW:88vw;--stageH:min(52vh,460px)}.slide{padding:0 .4rem}}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}}
 .slide .p:empty{display:none}
+.slide.more{justify-content:center}
+.see-all{height:var(--stageH);width:100%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:clamp(1.6rem,3vw,2.6rem);color:var(--ink);background:none;border:1px solid var(--rule);cursor:pointer;transition:border-color .2s,color .2s}
+.see-all:hover,.see-all:focus-visible{border-color:var(--link);color:var(--link)}

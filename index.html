@@ -47,7 +47,8 @@
 <section class="gallery" id="prints" aria-label="Photographs">
   <div class="bar">
   <div class="tabs" role="tablist" aria-label="Collections">
-      <button role="tab" aria-selected="true" data-filter="all">All</button>
+      <button role="tab" aria-selected="true" data-filter="featured">Featured</button>
+      <button role="tab" aria-selected="false" data-filter="all">All</button>
       <button role="tab" aria-selected="false" data-filter="cities">Cities</button>
       <button role="tab" aria-selected="false" data-filter="landscapes">Landscapes</button>
       <button role="tab" aria-selected="false" data-filter="coastal">Coastal</button>
@@ -56,12 +57,12 @@
       <button role="tab" aria-selected="false" data-filter="animals">Animals</button>
       <button role="tab" aria-selected="false" data-filter="artistic">Artistic</button>
     </div>
-    <div class="count" aria-live="polite"><span id="cur">1</span> of <span id="tot">13</span></div>
+    <div class="count" aria-live="polite"><span id="cur">1</span> of <span id="tot">5</span></div>
   </div>
   <div class="stage">
     <button class="arrow prev" type="button" aria-label="Previous photo">&#8249;</button>
     <div class="strip" id="strip" tabindex="0" aria-label="Photo strip, use left and right arrow keys">
-      <figure class="slide" data-group="cities sunsets">
+      <figure class="slide" data-group="featured cities sunsets">
         <button class="panel" type="button" data-title="Logan Square" data-place="Philadelphia, Pennsylvania" data-note="Sunset down a city street from the corner of Logan Square, with fall trees, evening traffic and a crane against the sky." aria-label="Open Logan Square full screen">
           <picture><source srcset="/assets/image/logan-square-sunset-philadelphia.webp" type="image/webp"><img src="/assets/image/logan-square-sunset-philadelphia.jpg" width="1600" height="2000" alt="A Philadelphia street at sunset seen from Logan Square, with autumn trees, evening traffic, people crossing and a construction crane against an orange sky"></picture>
         </button>
@@ -73,7 +74,7 @@
         </button>
         <figcaption><span class="t">The Parkway</span><span class="p">Philadelphia, Pennsylvania</span></figcaption>
       </figure>
-      <figure class="slide" data-group="landscapes">
+      <figure class="slide" data-group="featured landscapes">
         <button class="panel" type="button" data-title="Storm Over the Rockies" data-place="Trail Ridge Road, Colorado" data-note="Storm clouds over the peaks along Trail Ridge Road, which crosses Rocky Mountain National Park above 12,000 feet." aria-label="Open Storm Over the Rockies full screen">
           <picture><source srcset="/assets/image/storm-over-the-rockies-trail-ridge-road-metal-print.webp" type="image/webp"><img src="/assets/image/storm-over-the-rockies-trail-ridge-road-metal-print.jpg" width="2000" height="1125" loading="lazy" alt="Storm clouds breaking with light over alpine ridges along Trail Ridge Road"></picture>
         </button>
@@ -97,13 +98,13 @@
         </button>
         <figcaption><span class="t">Bear Lake</span><span class="p">Rocky Mountain National Park, Colorado</span></figcaption>
       </figure>
-      <figure class="slide" data-group="landscapes black-and-white">
+      <figure class="slide" data-group="featured landscapes black-and-white">
         <button class="panel" type="button" data-title="Avenue of Oaks" data-place="Wormsloe, Savannah, Georgia" data-note="A mile and a half of live oaks and Spanish moss at Wormsloe Historic Site." aria-label="Open Avenue of Oaks full screen">
           <picture><source srcset="/assets/image/avenue-of-oaks-savannah-metal-print.webp" type="image/webp"><img src="/assets/image/avenue-of-oaks-savannah-metal-print.jpg" width="2000" height="1125" loading="lazy" alt="Black and white photograph of live oaks arching over a long dirt drive at Wormsloe"></picture>
         </button>
         <figcaption><span class="t">Avenue of Oaks</span><span class="p">Wormsloe, Savannah, Georgia</span></figcaption>
       </figure>
-      <figure class="slide" data-group="artistic sunsets coastal">
+      <figure class="slide" data-group="featured artistic sunsets coastal">
         <button class="panel" type="button" data-title="Masts at Sunset" data-place="Boston, Massachusetts" data-note="Sailboats tied up in Boston harbor at sunset, one evening in September." aria-label="Open Masts at Sunset full screen">
           <picture><source srcset="/assets/image/masts-at-sunset-boston.webp" type="image/webp"><img src="/assets/image/masts-at-sunset-boston.jpg" width="2000" height="1125" loading="lazy" alt="Silhouetted masts and rigging of large sailboats against an orange and blue sunset sky in Boston"></picture>
         </button>
@@ -115,7 +116,7 @@
         </button>
         <figcaption><span class="t">Guitar by the Lamp</span><span class="p"></span></figcaption>
       </figure>
-      <figure class="slide" data-group="coastal landscapes">
+      <figure class="slide" data-group="featured coastal landscapes">
         <button class="panel" type="button" data-title="Virginia Beach Pier" data-place="Virginia Beach, Virginia" data-note="A cold, cloudy evening. The sun was behind me, and the last light was catching the waves, the sand and the pier." aria-label="Open Virginia Beach Pier full screen">
           <picture><source srcset="/assets/image/virginia-beach-pier.webp" type="image/webp"><img src="/assets/image/virginia-beach-pier.jpg" width="2000" height="1125" loading="lazy" alt="Long exposure of waves rolling in beside the Virginia Beach fishing pier at dusk, with the moon in a blue sky"></picture>
         </button>
@@ -138,6 +139,9 @@
           <picture><source srcset="/assets/image/brego-black-and-white.webp" type="image/webp"><img src="/assets/image/brego-black-and-white.jpg" width="2000" height="1331" loading="lazy" alt="Close black and white portrait of Brego, a German Shepherd, with his mouth open"></picture>
         </button>
         <figcaption><span class="t">Brego in black and white</span><span class="p"></span></figcaption>
+      </figure>
+      <figure class="slide more" data-group="featured">
+        <button class="see-all" type="button">See all 13 photographs</button>
       </figure>
     </div>
     <button class="arrow next" type="button" aria-label="Next photo">&#8250;</button>
@@ -196,8 +200,9 @@
   var dlg=document.getElementById('viewer'),vimg=document.getElementById('vimg'),vcap=document.getElementById('vcap');
   var strip=document.getElementById('strip'),slides=[].slice.call(strip.querySelectorAll('.slide')),cur=document.getElementById('cur'),tot=document.getElementById('tot'),vi=0;
   function vis(){return slides.filter(function(x){return !x.hidden;});}
+  function pv(){return vis().filter(function(x){return !x.classList.contains('more');});}
   function nearest(){var v=vis();var c=strip.scrollLeft+strip.clientWidth/2,best=0,bd=1e9;v.forEach(function(x,i){var m=x.offsetLeft+x.offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i;}});return best;}
-  var pos=0,st=null,auto=0;function upd(){var v=vis();tot.textContent=v.length;cur.textContent=pos+1;slides.forEach(function(x){x.classList.remove('on');});if(v[pos])v[pos].classList.add('on');}
+  var pos=0,st=null,auto=0;function upd(){var v=vis(),n=pv().length;tot.textContent=n;cur.textContent=Math.min(pos+1,n);slides.forEach(function(x){x.classList.remove('on');});if(v[pos])v[pos].classList.add('on');}
   function go(i){var v=vis();i=Math.max(0,Math.min(v.length-1,i));pos=i;auto=Date.now();upd();var x=v[i];strip.scrollTo({left:x.offsetLeft-(strip.clientWidth-x.offsetWidth)/2,behavior:'smooth'});}
   strip.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){if(Date.now()-auto>800){var v=vis();pos=strip.scrollLeft<8?0:(strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-8?v.length-1:nearest());upd();}},140);},{passive:true});
   document.querySelector('.arrow.prev').addEventListener('click',function(){go(pos-1);});
@@ -205,16 +210,16 @@
   strip.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(pos+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(pos-1);}});
   document.querySelectorAll('.tabs button').forEach(function(t){t.addEventListener('click',function(){
     document.querySelectorAll('.tabs button').forEach(function(o){o.setAttribute('aria-selected',o===t?'true':'false');});
-    var g=t.dataset.filter;slides.forEach(function(x){x.hidden=!(g==='all'||x.dataset.group.split(' ').indexOf(g)>-1);});
+    var g=t.dataset.filter;slides.forEach(function(x){x.hidden=x.classList.contains('more')?g!=='featured':!(g==='all'||x.dataset.group.split(' ').indexOf(g)>-1);});
     strip.scrollLeft=0;pos=0;upd();if(window.gtag)gtag('event','filter_place',{place:g});
   });});
-  function show(i){var v=vis();vi=(i+v.length)%v.length;var b=v[vi].querySelector('.panel'),img=b.querySelector('img');
+  function show(i){var v=pv();vi=(i+v.length)%v.length;var b=v[vi].querySelector('.panel'),img=b.querySelector('img');
     vimg.src=img.currentSrc||img.src;vimg.alt=img.alt;vcap.innerHTML='';
     var t=document.createElement('strong');t.textContent=b.dataset.title;vcap.appendChild(t);
     if(b.dataset.place){var pl=document.createElement('span');pl.className='vp';pl.textContent=b.dataset.place;vcap.appendChild(pl);}
     var n=document.createElement('span');n.className='vn';n.textContent=b.dataset.note;vcap.appendChild(n);
     if(window.gtag)gtag('event','view_print',{print:b.dataset.title});}
-  slides.forEach(function(x){x.querySelector('.panel').addEventListener('click',function(){show(vis().indexOf(x));if(dlg.showModal&&!dlg.open)dlg.showModal();});});
+  slides.forEach(function(x){var pb=x.querySelector('.panel');if(!pb)return;pb.addEventListener('click',function(){show(pv().indexOf(x));if(dlg.showModal&&!dlg.open)dlg.showModal();});});
   dlg.querySelector('.vprev').addEventListener('click',function(e){e.stopPropagation();show(vi-1);});
   dlg.querySelector('.vnext').addEventListener('click',function(e){e.stopPropagation();show(vi+1);});
   dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(vi+1);if(e.key==='ArrowLeft')show(vi-1);});
@@ -224,6 +229,8 @@
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===vimg)dlg.close();});
   dlg.addEventListener('close',function(){go(vi);});
   document.querySelectorAll('.tabs button').forEach(function(t){var g=t.dataset.filter;if(g!=='all'&&!slides.some(function(x){return x.dataset.group.split(' ').indexOf(g)>-1;}))t.hidden=true;});
+  document.querySelector('.see-all').addEventListener('click',function(){document.querySelector('.tabs button[data-filter=all]').click();});
+  document.querySelector('.tabs button[data-filter=featured]').click();
   upd();
   var f=document.getElementById('inq'),st=document.getElementById('status');
   f.addEventListener('submit',function(e){
