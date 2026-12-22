@@ -53,8 +53,6 @@
       <button role="tab" aria-selected="false" data-filter="coastal">Coastal</button>
       <button role="tab" aria-selected="false" data-filter="sunsets">Sunsets</button>
       <button role="tab" aria-selected="false" data-filter="black-and-white">Black and White</button>
-      <button role="tab" aria-selected="false" data-filter="animals">Animals</button>
-      <button role="tab" aria-selected="false" data-filter="artistic">Artistic</button>
     </div>
     <div class="count" aria-live="polite"><span id="cur">1</span> of <span id="tot">5</span></div>
   </div>
@@ -151,12 +149,6 @@
         </button>
         <figcaption><span class="t">Through the Arch</span><span class="p">University of Toronto, Ontario</span></figcaption>
       </figure>
-      <figure class="slide" data-group="artistic sunsets coastal">
-        <button class="panel" type="button" data-title="Masts at Sunset" data-place="Boston, Massachusetts" data-note="Sailboats tied up in Boston harbor at sunset, one evening in September." aria-label="Open Masts at Sunset full screen">
-          <picture><source srcset="/assets/image/masts-at-sunset-boston.webp" type="image/webp"><img src="/assets/image/masts-at-sunset-boston.jpg" width="2000" height="1125" loading="lazy" alt="Silhouetted masts and rigging of large sailboats against an orange and blue sunset sky in Boston"></picture>
-        </button>
-        <figcaption><span class="t">Masts at Sunset</span><span class="p">Boston, Massachusetts</span></figcaption>
-      </figure>
       <figure class="slide" data-group="featured sunsets coastal">
         <button class="panel" type="button" data-title="Tall Ship at Sunset" data-place="Toronto Harbourfront, Ontario" data-note="A three masted tall ship tied up at the Toronto harbourfront at sunset, with Lake Ontario behind it." aria-label="Open Tall Ship at Sunset full screen">
           <picture><source srcset="/assets/image/tall-ship-at-sunset-toronto.webp" type="image/webp"><img src="/assets/image/tall-ship-at-sunset-toronto.jpg" width="2061" height="2576" loading="lazy" alt="Silhouette of a three masted tall ship at the Toronto harbourfront against a dark blue sky and an amber sunset over the water"></picture>
@@ -187,12 +179,6 @@
         </button>
         <figcaption><span class="t">Sunrise, South Beach</span><span class="p">Miami Beach, Florida</span></figcaption>
       </figure>
-      <figure class="slide" data-group="artistic">
-        <button class="panel" type="button" data-title="Guitar by the Lamp" data-place="" data-note="A corner of my room, lit by one floor lamp." aria-label="Open Guitar by the Lamp full screen">
-          <picture><source srcset="/assets/image/guitar-by-the-lamp.webp" type="image/webp"><img src="/assets/image/guitar-by-the-lamp.jpg" width="1600" height="2000" loading="lazy" alt="An acoustic guitar on a stand beside a floor lamp in a dark room, lit in warm orange light"></picture>
-        </button>
-        <figcaption><span class="t">Guitar by the Lamp</span><span class="p"></span></figcaption>
-      </figure>
       <figure class="slide" data-group="coastal landscapes">
         <button class="panel" type="button" data-title="Virginia Beach Pier" data-place="Virginia Beach, Virginia" data-note="A cold, cloudy evening. The sun was behind me, and the last light was catching the waves, the sand and the pier." aria-label="Open Virginia Beach Pier full screen">
           <picture><source srcset="/assets/image/virginia-beach-pier.webp" type="image/webp"><img src="/assets/image/virginia-beach-pier.jpg" width="2000" height="1125" loading="lazy" alt="Long exposure of waves rolling in beside the Virginia Beach fishing pier at dusk, with the moon in a blue sky"></picture>
@@ -204,18 +190,6 @@
           <picture><source srcset="/assets/image/first-light-assateague-sunrise.webp?v=2" type="image/webp"><img src="/assets/image/first-light-assateague-sunrise.jpg?v=2" width="1800" height="1800" loading="lazy" alt="The sun rising over the Atlantic Ocean at Assateague Island, with a blue sky fading to orange above waves and sand"></picture>
         </button>
         <figcaption><span class="t">First Light</span><span class="p">Assateague Island National Seashore</span></figcaption>
-      </figure>
-      <figure class="slide" data-group="animals">
-        <button class="panel" type="button" data-title="Brego" data-place="" data-note="Brego, my German Shepherd, in golden hour light." aria-label="Open Brego full screen">
-          <picture><source srcset="/assets/image/brego-golden-hour.webp" type="image/webp"><img src="/assets/image/brego-golden-hour.jpg" width="2000" height="1331" loading="lazy" alt="Brego, a German Shepherd, looking up in warm golden hour light"></picture>
-        </button>
-        <figcaption><span class="t">Brego</span><span class="p"></span></figcaption>
-      </figure>
-      <figure class="slide" data-group="animals black-and-white">
-        <button class="panel" type="button" data-title="Brego in black and white" data-place="" data-note="Brego, my German Shepherd, up close in black and white." aria-label="Open Brego in black and white full screen">
-          <picture><source srcset="/assets/image/brego-black-and-white.webp" type="image/webp"><img src="/assets/image/brego-black-and-white.jpg" width="2000" height="1331" loading="lazy" alt="Close black and white portrait of Brego, a German Shepherd, with his mouth open"></picture>
-        </button>
-        <figcaption><span class="t">Brego in black and white</span><span class="p"></span></figcaption>
       </figure>
       <figure class="slide more" data-group="featured">
         <button class="see-all" type="button">Browse the collections</button>
@@ -310,7 +284,7 @@
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===vimg)dlg.close();});
   dlg.addEventListener('close',function(){go(vi);});
   document.querySelectorAll('.tabs button').forEach(function(t){var g=t.dataset.filter;if(g!=='all'&&!slides.some(function(x){return x.dataset.group.split(' ').indexOf(g)>-1;}))t.hidden=true;});
-  var covers={'cities':'City Hall, Late Fall','landscapes':'Storm Over the Rockies','coastal':'Virginia Beach Pier','sunsets':'Logan Square','black-and-white':'Avenue of Oaks','animals':'Brego','artistic':'Masts at Sunset'};
+  var covers={'cities':'City Hall, Late Fall','landscapes':'Storm Over the Rockies','coastal':'Virginia Beach Pier','sunsets':'Logan Square','black-and-white':'Avenue of Oaks'};
   var clist=document.getElementById('clist'),cprev=document.getElementById('cprev');
   function inG(x,g){return !x.classList.contains('more')&&x.dataset.group.split(' ').indexOf(g)>-1;}
   function coverOf(g){var m=slides.filter(function(x){return inG(x,g);}),c=m.filter(function(x){return x.querySelector('.panel').dataset.title===covers[g];})[0]||m[0];return c.querySelector('img');}
