@@ -41,7 +41,7 @@
 <main>
 <section class="intro">
   <h1>Things that made me stop.</h1>
-  <p>Welcome. I&rsquo;m Ali, and these are photographs I&rsquo;ve taken along the way. Swipe through, tap one to see it big, and if one stays with you, <a href="#contact">I&rsquo;d love to hear about it</a>. Any of them can be made as a print, from 16 up to 48 inches on the long side.</p>
+  <p>Welcome. I&rsquo;m Ali. I&rsquo;m drawn to dark scenes with one good light in them, in color or in black and white, and once in a while a big landscape. Swipe through, tap one to see it big, and if one stays with you, <a href="#contact">I&rsquo;d love to hear about it</a>. Any of them can be made as a print, from 16 up to 48 inches on the long side.</p>
 </section>
 
 <section class="gallery" id="prints" aria-label="Photographs">
@@ -64,12 +64,6 @@
           <picture><source srcset="/assets/image/logan-square-sunset-philadelphia.webp" type="image/webp"><img src="/assets/image/logan-square-sunset-philadelphia.jpg" width="1600" height="2000" alt="A Philadelphia street at sunset seen from Logan Square, with autumn trees, evening traffic, people crossing and a construction crane against an orange sky"></picture>
         </button>
         <figcaption><span class="t">Logan Square</span><span class="p">Philadelphia, Pennsylvania</span></figcaption>
-      </figure>
-      <figure class="slide" data-group="cities sunsets">
-        <button class="panel" type="button" data-title="The Parkway" data-place="Philadelphia, Pennsylvania" data-note="Swann Memorial Fountain in Logan Square at dusk, with City Hall at the far end of the Benjamin Franklin Parkway." aria-label="Open The Parkway full screen">
-          <picture><source srcset="/assets/image/the-parkway-swann-fountain-city-hall-philadelphia.webp" type="image/webp"><img src="/assets/image/the-parkway-swann-fountain-city-hall-philadelphia.jpg" width="1600" height="2000" alt="Swann Memorial Fountain with Philadelphia City Hall at dusk, framed by tall grass and buildings along the Benjamin Franklin Parkway"></picture>
-        </button>
-        <figcaption><span class="t">The Parkway</span><span class="p">Philadelphia, Pennsylvania</span></figcaption>
       </figure>
       <figure class="slide" data-group="cities">
         <button class="panel" type="button" data-title="Academy at Dusk" data-place="Philadelphia, Pennsylvania" data-note="A street lamp and flag outside the Academy of Natural Sciences on the Benjamin Franklin Parkway at dusk." aria-label="Open Academy at Dusk full screen">
@@ -143,7 +137,7 @@
         </button>
         <figcaption><span class="t">The Old Fort</span><span class="p">St. Augustine, Florida</span></figcaption>
       </figure>
-      <figure class="slide" data-group="cities black-and-white">
+      <figure class="slide" data-group="featured cities black-and-white">
         <button class="panel" type="button" data-title="Through the Arch" data-place="University of Toronto, Ontario" data-note="A Gothic archway at the University of Toronto, framing an old college tower against a new high rise." aria-label="Open Through the Arch full screen">
           <picture><source srcset="/assets/image/through-the-arch-university-of-toronto.webp" type="image/webp"><img src="/assets/image/through-the-arch-university-of-toronto.jpg" width="2061" height="2576" loading="lazy" alt="Black and white photograph through a pointed Gothic stone arch at the University of Toronto, looking down a brick path past bollards to an old Gothic tower with a modern high rise behind it"></picture>
         </button>
@@ -167,7 +161,7 @@
         </button>
         <figcaption><span class="t">Bowsprit at Sunset</span><span class="p">Toronto Harbourfront, Ontario</span></figcaption>
       </figure>
-      <figure class="slide" data-group="featured sunsets coastal">
+      <figure class="slide" data-group="sunsets coastal">
         <button class="panel" type="button" data-title="Newport Harbor" data-place="Newport, Rhode Island" data-note="A sailboat and the harbor lighthouse at sunset in Newport Harbor." aria-label="Open Newport Harbor full screen">
           <picture><source srcset="/assets/image/newport-harbor-rhode-island.webp" type="image/webp"><img src="/assets/image/newport-harbor-rhode-island.jpg" width="1676" height="2095" loading="lazy" alt="A sailboat at anchor in Newport Harbor at sunset, silhouetted against an orange and deep blue sky, with a lit lighthouse on the left"></picture>
         </button>
@@ -178,12 +172,6 @@
           <picture><source srcset="/assets/image/sunrise-south-beach-miami.webp" type="image/webp"><img src="/assets/image/sunrise-south-beach-miami.jpg" width="2576" height="1288" loading="lazy" alt="Sunrise over the ocean at South Beach, Miami, with dark clouds edged in orange light, breaking waves, a rock jetty on the right and the glow reflected in wet sand"></picture>
         </button>
         <figcaption><span class="t">Sunrise, South Beach</span><span class="p">Miami Beach, Florida</span></figcaption>
-      </figure>
-      <figure class="slide" data-group="coastal landscapes">
-        <button class="panel" type="button" data-title="Virginia Beach Pier" data-place="Virginia Beach, Virginia" data-note="A cold, cloudy evening. The sun was behind me, and the last light was catching the waves, the sand and the pier." aria-label="Open Virginia Beach Pier full screen">
-          <picture><source srcset="/assets/image/virginia-beach-pier.webp" type="image/webp"><img src="/assets/image/virginia-beach-pier.jpg" width="2000" height="1125" loading="lazy" alt="Long exposure of waves rolling in beside the Virginia Beach fishing pier at dusk, with the moon in a blue sky"></picture>
-        </button>
-        <figcaption><span class="t">Virginia Beach Pier</span><span class="p">Virginia Beach, Virginia</span></figcaption>
       </figure>
       <figure class="slide" data-group="landscapes coastal">
         <button class="panel" type="button" data-title="First Light" data-place="Assateague Island National Seashore" data-note="Sunrise over the Atlantic at Assateague Island National Seashore." aria-label="Open First Light full screen">
@@ -284,7 +272,7 @@
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===vimg)dlg.close();});
   dlg.addEventListener('close',function(){go(vi);});
   document.querySelectorAll('.tabs button').forEach(function(t){var g=t.dataset.filter;if(g!=='all'&&!slides.some(function(x){return x.dataset.group.split(' ').indexOf(g)>-1;}))t.hidden=true;});
-  var covers={'cities':'City Hall, Late Fall','landscapes':'Storm Over the Rockies','coastal':'Virginia Beach Pier','sunsets':'Logan Square','black-and-white':'Avenue of Oaks'};
+  var covers={'cities':'City Hall, Late Fall','landscapes':'Storm Over the Rockies','coastal':'Sunrise, South Beach','sunsets':'Logan Square','black-and-white':'Avenue of Oaks'};
   var clist=document.getElementById('clist'),cprev=document.getElementById('cprev');
   function inG(x,g){return !x.classList.contains('more')&&x.dataset.group.split(' ').indexOf(g)>-1;}
   function coverOf(g){var m=slides.filter(function(x){return inG(x,g);}),c=m.filter(function(x){return x.querySelector('.panel').dataset.title===covers[g];})[0]||m[0];return c.querySelector('img');}
