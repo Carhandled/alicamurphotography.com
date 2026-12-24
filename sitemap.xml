@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.alicamurphotography.com/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image>
       <image:loc>https://www.alicamurphotography.com/assets/image/storm-over-the-rockies-trail-ridge-road-metal-print.jpg</image:loc>
       <image:title>Storm Over the Rockies, Trail Ridge Road, Colorado</image:title>
@@ -11,10 +11,6 @@
     <image:image>
       <image:loc>https://www.alicamurphotography.com/assets/image/morning-fog-rocky-mountain.jpg</image:loc>
       <image:title>Morning Fog, Rocky Mountain National Park, Colorado</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.alicamurphotography.com/assets/image/ember-hour-manhattan-skyline-metal-print.jpg</image:loc>
-      <image:title>Ember Hour, East River, Manhattan</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.alicamurphotography.com/assets/image/empire-in-the-arch-dumbo.jpg</image:loc>
