@@ -217,3 +217,20 @@ dialog .vcap{position:absolute;left:0;right:0;bottom:1.2rem;text-align:center;co
 .shoplist .what{display:block;margin-top:.35rem;font-size:.95rem;color:var(--ink-soft)}
 .shoplist a:hover .shop,.shoplist a:focus-visible .shop{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 @media (max-width:900px){.shoplist{grid-column:1}}
+
+/* quieter controls, so the photo is the brightest thing on the page */
+.tabs button[aria-selected="true"]{background:none;border-color:var(--ink);color:var(--ink)}
+.arrow{background:none;border:1px solid var(--rule);color:var(--ink-soft);box-shadow:none;transition:color .2s,border-color .2s}
+.arrow:hover,.arrow:focus-visible{background:none;color:var(--ink);border-color:var(--ink-soft)}
+/* print link under each photo and in the viewer */
+.buy{display:inline-block;padding:.55rem .4rem;font-family:var(--sans);font-style:normal;font-size:.92rem;color:var(--link);text-underline-offset:.25em}
+.slide .buy{margin-top:.35rem}
+.slide:not(.on) .buy{visibility:hidden}
+.vcap .buy{margin-top:.3rem}
+/* one photo of Brego */
+.brego{margin:1.8rem 0 0}
+.brego img{width:100%;max-width:340px}
+/* room for the print link: on screen in the gallery, clear of the photo in the viewer */
+:root{--stageH:max(320px,min(calc(100vh - 425px),700px))}
+dialog img{max-height:calc(100vh - 16.5rem);inset:3.5rem 0 13rem 0}
+@media (max-width:900px){:root{--stageH:min(43vh,400px)}}
